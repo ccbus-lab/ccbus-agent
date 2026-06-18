@@ -1,0 +1,28 @@
+{
+  "name": "ccbus-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "An LLM-agnostic agent toolkit for ccbus.cc — create tokens, manage liquidity, and trade on-chain. The deterministic capability lives in an MCP server; reasoning lives in thin, reusable agents/skills.",
+  "license": "MIT",
+  "bin": {
+    "ccbus-mcp": "dist/server.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "mcp": "node --import tsx src/server.ts",
+    "mcp:dist": "node dist/server.js",
+    "lint": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "viem": "^2.28.2",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.3",
+    "tsx": "^4.19.2",
+    "typescript": "^5.8.3"
+  }
+}

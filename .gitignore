@@ -1,0 +1,14 @@
+node_modules/
+dist/
+*.log
+
+# Secrets — never commit keys
+.env
+.env.*
+!.env.example
+*.key
+keystore/
+
+# Local Claude overrides
+.claude/settings.local.json
+CLAUDE.local.md

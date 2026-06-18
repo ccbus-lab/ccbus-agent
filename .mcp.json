@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "ccbus": {
+      "command": "node",
+      "args": ["--import", "tsx", "src/server.ts"],
+      "env": {
+        "CCBUS_AGENT_SIGN_NETWORKS": "testnet"
+      }
+    }
+  }
+}
