@@ -51,6 +51,13 @@ npm run mcp                    # run the MCP server over stdio
 
 The MCP server is registered in `.mcp.json` as `ccbus`; in Claude Code its tools appear as `mcp__ccbus__*`.
 
+## Tutorials
+
+New here? Follow the step-by-step guide from a fresh computer to deploying a real (free) token on a testnet — written for everyone from non-technical users to senior developers.
+
+- 🇬🇧 English — [docs/tutorial/en.md](docs/tutorial/en.md)
+- 🇨🇳 中文 — [docs/tutorial/zh-CN.md](docs/tutorial/zh-CN.md)
+
 ## Tools
 
 | Tool | Needs key | Spends gas | Purpose |
