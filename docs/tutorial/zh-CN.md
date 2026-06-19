@@ -384,14 +384,32 @@ npm run mcp
 > 📷 **截图：** MetaMask 显示 tBNB 余额。
 > ![水龙头到账](images/16-faucet-received.png)
 
-### 5.4 导出钱包私钥
+### 5.4 获取钱包私钥
+
+`CCBUS_AGENT_PRIVATE_KEY` 其实就是一个**标准的 EVM 钱包私钥**——`0x` 后面跟 64 个十六进制字符。它是让 agent 代表某个钱包签名交易的机密。你**不是**从 ccbus.cc *获取*它的；而是自己创建一个钱包并使用它的私钥。请**专门为测试网用一个全新的一次性钱包**——绝不要用持有真实资金的钱包。
+
+获取方式有两种。
+
+**方式 A — 从 MetaMask 导出**（即你刚创建的钱包）
 
 在 MetaMask 中：**账户菜单 → 账户详情 → 显示私钥**（需要输入 MetaMask 密码）。复制私钥（一长串 `0x...`）。
 
 > 📷 **截图：** MetaMask “显示私钥”（请把私钥本身打码！）。
 > ![导出私钥](images/13-metamask-export-key.png)
 
-> ⚠️ **私钥就等于钱包本身。** 谁拿到它，就能控制钱包里的一切。这正是我们使用**一次性测试钱包**的原因。
+**方式 B — 本地生成一个**（无需浏览器；`viem` 已经装好）
+
+请**自己**在 Claude Code 输入框中运行下面这条命令，并在开头加上 `! `，这样私钥只留在你本机、不会进入聊天记录：
+
+```
+! node -e "import('viem/accounts').then(({generatePrivateKey,privateKeyToAccount})=>{const pk=generatePrivateKey();console.log('PRIVATE_KEY='+pk);console.log('ADDRESS    ='+privateKeyToAccount(pk).address)})"
+```
+
+它会打印一个全新的 `PRIVATE_KEY=0x…` 及其 `ADDRESS=0x…`。新生成的钱包是**空的**，所以部署前要先从水龙头（[5.3](#53-领取免费测试币tbnb)）给这个 `ADDRESS` 转一些测试网 tBNB。
+
+> ⚠️ **私钥就等于钱包本身。** 谁拿到它，就能控制钱包里的一切——这正是我们使用**一次性测试钱包**、并且绝不把真实私钥粘贴进聊天、截图或提交的原因。
+>
+> 💡 **只是想探索？** 如果你只需要报价、查询和演练，那根本不需要私钥——跳过本步，保持在顾问模式即可。
 
 ### 5.5 把私钥交给 agent（通过 `.env`）
 

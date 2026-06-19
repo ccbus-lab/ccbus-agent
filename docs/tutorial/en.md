@@ -384,14 +384,32 @@ Within a minute MetaMask shows a small tBNB balance.
 > 📷 **Screenshot:** MetaMask showing tBNB balance.
 > ![Faucet received](images/16-faucet-received.png)
 
-### 5.4 Export the wallet's private key
+### 5.4 Get the wallet's private key
+
+`CCBUS_AGENT_PRIVATE_KEY` is simply a **standard EVM wallet private key** — a `0x` followed by 64 hex characters. It's the secret that lets the agent sign transactions from one wallet. You don't get it *from* ccbus.cc; you create a wallet and use its key. Use a **brand-new throwaway wallet for testnet** — never one that holds real funds.
+
+There are two ways to get one.
+
+**Option A — Export from MetaMask** (the wallet you just made)
 
 In MetaMask: **account menu → Account details → Show private key** (it asks for your MetaMask password). Copy the key (a long `0x...` string).
 
 > 📷 **Screenshot:** MetaMask "Show private key" (blur the key itself!).
 > ![Export key](images/13-metamask-export-key.png)
 
-> ⚠️ **The private key is the wallet.** Anyone who gets it controls everything in that wallet. This is exactly why we use a **throwaway testnet wallet**.
+**Option B — Generate one locally** (no browser needed; `viem` is already installed)
+
+Run this **yourself** in the Claude Code prompt with a leading `! ` so the key stays on your machine and never enters the chat:
+
+```
+! node -e "import('viem/accounts').then(({generatePrivateKey,privateKeyToAccount})=>{const pk=generatePrivateKey();console.log('PRIVATE_KEY='+pk);console.log('ADDRESS    ='+privateKeyToAccount(pk).address)})"
+```
+
+It prints a fresh `PRIVATE_KEY=0x…` and its `ADDRESS=0x…`. A newly generated wallet is **empty**, so send testnet tBNB to that `ADDRESS` from the faucet ([5.3](#53-get-free-test-coins-tbnb)) before deploying.
+
+> ⚠️ **The private key is the wallet.** Anyone who gets it controls everything in it — which is exactly why we use a **throwaway testnet wallet**, and never paste a real key into chat, screenshots, or commits.
+>
+> 💡 **Just exploring?** If you only want quotes, inspections, and dry runs, you don't need a key at all — skip this and stay in advisory mode.
 
 ### 5.5 Give the key to the agent (via `.env`)
 
